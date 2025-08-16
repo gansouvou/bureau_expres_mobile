@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bienvenue sur Bureau Express Mobile - Services rapides, fiables et professionnels.">
+    <title>Accueil - Bureau Express Mobile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+       <div class="logo">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Bureau Express Mobile">
+            </a>
+        </div>
+
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}" class="active">Accueil</a></li>
+                <li><a href="{{ url_for('services') }}">Services</a></li>
+                <li><a href="{{ url_for('portfolio') }}">Portfolio</a></li>
+                <li><a href="{{ url_for('tarifs') }}">Tarifs</a></li>
+                <li><a href="{{ url_for('about') }}" >À propos</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+
+            <div class="toggle-menu">&#9776;</div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Bienvenue chez Bureau Exprès Mobile</h1>
+               <!--<h1>Des services de qualité, où que vous soyez</h1>--> 
+                <p>Bureau Express Mobile vous accompagne dans tous vos besoins professionnels avec rapidité et fiabilité.</p>
+                <a href="{{ url_for('services') }}" class="btn">Découvrir nos services</a>
+            </div>
+
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='images/catalogue.png') }}" alt="Catalogue des services">
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <h2>Rapidité</h2>
+                <p>Nous répondons à vos besoins dans les plus brefs délais.</p>
+            </div>
+            <div class="feature">
+                <h2>Fiabilité</h2>
+                <p>Des prestations professionnelles qui respectent vos attentes.</p>
+            </div>
+            <div class="feature">
+                <h2>Accessibilité</h2>
+                <p>Nos services sont disponibles partout et à tout moment.</p>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <h2>Témoignages de Clients</h2>
+            <div class="testimonial-card">
+                <p>"Un service rapide et de qualité. Je recommande vivement !"</p>
+                <cite>- Client Satisfait</cite>
+            </div>
+            <div class="testimonial-card">
+                <p>"Bureau Exprès Mobile a transformé mes idées en réalité. Merci !"</p>
+                <cite>- Entrepreneur Heureux</cite>
+            </div>
+            <div class="testimonial-card">
+                <p>"Une équipe professionnelle et à l'écoute. Je suis très satisfait de leurs services."</p>
+                <cite>- Client Confiant</cite>
+            </div>
+        </section>
+
+        <section class="about">
+            <h2>À propos de nous</h2>
+            <p>Bureau Exprès Mobile est votre partenaire de confiance pour tous vos besoins en bureautique et création graphique. Nous offrons des services de qualité supérieure pour vous aider à atteindre vos objectifs professionnels.</p>
+            <p>Notre équipe est composée de professionnels passionnés, prêts à vous accompagner dans la réalisation de vos projets.</p>
+            <a href="{{ url_for('about') }}" class="btn btn-primary">En savoir plus sur nous</a>
+        </section>
+
+        <section class="cta">
+            <h2>Prêt à commencer ?</h2>
+            <p>Contactez-nous dès aujourd'hui pour discuter de vos besoins et découvrir comment nous pouvons vous aider.</p>
+            <a href="{{ url_for('contact') }}" class="btn">Contactez-nous</a>
+        </section>
+
+    </main>
+    
+    <footer>
+        <p>&copy; {{ current_year }} Bureau Express Mobile - Tous droits réservés</p>
+    </footer>
+</body>
+</html>

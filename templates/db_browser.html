@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorateur DB – {{ db_name }}</title>
+  <style>
+    :root { --bg:#0f172a; --panel:#111827; --text:#e5e7eb; --muted:#94a3b8; --accent:#3b82f6; --border:#1f2937; --radius:12px; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:var(--bg);color:var(--text)}
+    header{position:sticky;top:0;background:linear-gradient(180deg,#0f172a,#0f172aee 70%,#0f172a00);border-bottom:1px solid var(--border);z-index:10}
+    .wrap{max-width:1200px;margin:0 auto;padding:14px 18px}
+    .title{display:flex;gap:12px;align-items:center}
+    .pill{font-size:12px;color:var(--muted);border:1px solid var(--border);padding:4px 8px;border-radius:999px}
+    .grid{display:grid;grid-template-columns:280px 1fr;gap:18px;margin-top:12px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+    h1{font-size:20px;margin:0}
+    h2{font-size:16px;margin:0 0 10px}
+    ul{list-style:none;margin:0;padding:0}
+    a{color:var(--text);text-decoration:none}
+    a:hover{color:var(--accent)}
+    .search{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:#0b1220;color:var(--text);outline:none}
+    .tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+    th{background:#0b1220;text-align:left;font-weight:600;color:var(--muted)}
+    tr:last-child td{border-bottom:none}
+    .sticky-head{position:sticky;top:68px;z-index:5}
+    .muted{color:var(--muted);font-size:12px}
+    .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap}
+    .kpi{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+    .badge{background:#0b1220;border:1px solid var(--border);padding:2px 8px;border-radius:999px}
+    .empty{padding:18px;text-align:center;color:var(--muted)}
+    .scroll{overflow:auto;max-height:70vh}
+    .controls{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+    .input{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#0b1220;color:var(--text)}
+    @media(max-width:920px){.grid{grid-template-columns:1fr} .sticky-head{top:112px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <h1>Explorateur SQLite</h1>
+        <span class="pill">{{ db_name }}</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap grid">
+    <aside class="card">
+      <h2>Tables ({{ tables|length }})</h2>
+      <input class="search" id="filter" placeholder="Filtrer les tables…" oninput="filterTables()">
+      <ul id="tablesList" style="margin-top:10px">
+        {% for tname, t in tables.items() %}
+        <li style="padding:6px 0;border-bottom:1px solid var(--border)">
+          <a href="#{{ tname }}"><strong>{{ tname }}</strong></a>
+          <div class="muted">{{ t.rows|length }} lignes • {{ t.columns|length }} colonnes</div>
+        </li>
+        {% endfor %}
+        {% if not tables %}
+        <li class="empty">Aucune table trouvée.</li>
+        {% endif %}
+      </ul>
+    </aside>
+
+    <main>
+      {% for tname, t in tables.items() %}
+      <section id="{{ tname }}" class="card" style="margin-bottom:16px">
+        <div class="toolbar">
+          <h2 style="margin:0">{{ tname }}</h2>
+          <div class="kpi">
+            <span class="badge">{{ t.rows|length }} lignes</span>
+            <span class="badge">{{ t.columns|length }} colonnes</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <input class="input" placeholder="Rechercher dans la table…" oninput="filterRows(this, '{{ tname }}')">
+          <label class="muted">Afficher
+            <select class="input" onchange="setLimit(this, '{{ tname }}')">
+              <option>100</option><option>500</option><option selected>1000</option><option>5000</option><option>∞</option>
+            </select>
+            lignes
+          </label>
+        </div>
+
+        {% if t.rows %}
+        <div class="scroll">
+          <table class="tbl" data-table="{{ tname }}">
+            <thead class="sticky-head">
+              <tr>
+                {% for col in t.columns %}<th>{{ col }}</th>{% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in t.rows %}
+              <tr>
+                {% for cell in row %}
+                  <td><pre style="margin:0;white-space:pre-wrap;word-break:break-word">{{ cell }}</pre></td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <div class="empty">Table vide.</div>
+        {% endif %}
+      </section>
+      {% endfor %}
+    </main>
+  </div>
+
+  <footer class="wrap" style="margin-top:16px;color:var(--muted)">&copy; {{ current_year }} Explorateur SQLite</footer>
+
+  <script>
+    function filterTables(){
+      const q = document.getElementById('filter').value.toLowerCase();
+      const items = document.querySelectorAll('#tablesList li');
+      items.forEach(li => {
+        const txt = li.textContent.toLowerCase();
+        li.style.display = txt.includes(q) ? '' : 'none';
+      });
+    }
+    function filterRows(input, tname){
+      const q = input.value.toLowerCase();
+      const table = document.querySelector(`table[data-table="${tname}"] tbody`);
+      if(!table) return;
+      for(const tr of table.rows){
+        const txt = tr.textContent.toLowerCase();
+        tr.style.display = txt.includes(q) ? '' : 'none';
+      }
+    }
+    function setLimit(sel, tname){
+      const val = sel.value;
+      const tbody = document.querySelector(`table[data-table="${tname}"] tbody`);
+      if(!tbody) return;
+      const rows = Array.from(tbody.rows);
+      rows.forEach((tr, i) => {
+        tr.style.display = (val === '∞' || i < parseInt(val)) ? '' : 'none';
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('table[data-table]').forEach(tbl => {
+        const tname = tbl.getAttribute('data-table');
+        const sel = document.querySelector(`section#${tname} select`);
+        if (sel) setLimit(sel, tname);
+      });
+    });
+  </script>
+</body>
+</html>

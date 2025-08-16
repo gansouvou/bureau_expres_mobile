@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez les services professionnels proposés par Bureau Express Mobile.">
+    <title>Nos Services - Bureau Express Mobile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Bureau Express Mobile">
+            </a>
+        </div>
+
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Accueil</a></li>
+                <li><a href="{{ url_for('services') }}" class="active">Services</a></li>
+                <li><a href="{{ url_for('portfolio') }}">Portfolio</a></li>
+                <li><a href="{{ url_for('tarifs') }}">Tarifs</a></li>
+                <li><a href="{{ url_for('about') }}" >À propos</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+
+            <div class="toggle-menu">&#9776;</div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="section">
+            <h1 class="section-title">Nos Services</h1>
+            <p class="section-text">Des solutions adaptées à vos besoins professionnels.</p>
+            <div class="service-cards">
+            <article class="card">
+                <img src="{{ url_for('static', filename='images/catalogue.png') }}" alt="Service de secrétariat">
+                <h2>Secrétariat</h2>
+                <p>Rédaction, saisie et mise en forme de documents professionnels.</p>
+            </article>
+
+            <article class="card">
+                <img src="{{ url_for('static', filename='images/détails.png') }}" alt="Service d'impression">
+                <h2>Impression & Photocopie</h2>
+                <p>Impression haute qualité en noir et blanc ou couleur.</p>
+            </article>
+
+            <article class="card">
+                <img src="{{ url_for('static', filename='images/logos.png') }}" alt="Service de conception graphique">
+                <h2>Graphisme</h2>
+                <p>Création de logos, flyers et affiches pour vos événements.</p>
+            </article>
+        
+                <div class="card">
+                    <h3>CV & Lettres de motivation</h3>
+                    <p>Création, mise en page et correction pour valoriser votre profil professionnel.</p>
+                </div>
+                <div class="card">
+                    <h3>Flyers & Affiches</h3>
+                    <p>Design attractif et impression de qualité pour tous vos événements.</p>
+                </div>
+                <div class="card">
+                    <h3>Cartes & Invitations</h3>
+                    <p>Cartes de visite, invitations et cartes personnalisées pour chaque occasion.</p>
+                </div>
+                <div class="card">
+                    <h3>Certificats & Rapports</h3>
+                    <p>Mise en page professionnelle de mémoires, certificats et documents officiels.</p>
+                </div>
+                <div class="card">
+                    <h3>Frappe & Mise en page</h3>
+                    <p>Services de frappe rapide et mise en page soignée pour tous vos documents.</p>
+                </div>
+                <div class="card">
+                    <h3>Création Graphique</h3>
+                    <p>Conception de logos, bannières et supports visuels pour votre communication.</p>
+                </div>
+                <div class="card">
+                    <h3>Impression</h3>
+                    <p>Impression de haute qualité sur divers supports, adaptée à vos besoins.</p>
+                </div>
+                <div class="card">
+                    <h3>Conseil & Accompagnement</h3>
+                    <p>Consultation personnalisée pour vous aider à choisir les meilleures options pour vos projets.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Prêt à commencer ?</h2>
+            <p>Contactez-nous dès aujourd'hui pour discuter de vos besoins et découvrir comment nous pouvons vous aider.</p>
+            <a href="{{ url_for('contact') }}" class="btn">Contactez-nous</a>
+        </section>
+    
+    </main>
+
+   
+    <footer>
+        <p>&copy; {{ current_year }} Bureau Express Mobile - Tous droits réservés</p>
+    </footer>
+    
+</body>
+</html>

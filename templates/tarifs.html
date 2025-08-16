@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultez nos tarifs pour les différents services proposés par Bureau Express Mobile.">
+    <title>Tarifs - Bureau Express Mobile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Bureau Express Mobile">
+            </a>
+        </div>
+
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Accueil</a></li>
+                <li><a href="{{ url_for('services') }}">Services</a></li>
+                <li><a href="{{ url_for('portfolio') }}">Portfolio</a></li>
+                <li><a href="{{ url_for('tarifs') }}" class="active">Tarifs</a></li>
+                <li><a href="{{ url_for('about') }}" >À propos</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+
+            <div class="toggle-menu">&#9776;</div>
+        </nav>
+    </header>
+
+    <main>
+    
+        <section class="tarifs-page">
+            <h1 class="section-title">Nos Tarifs</h1>
+            <p class="section-text">Des prix transparents et adaptés à vos besoins.</p>
+
+            <div class="service-cards">
+                <div class="card">
+                    <h3>CV & Lettres</h3>
+                    <p>À partir de 5 000 F CFA</p>
+                </div>
+                <div class="card">
+                    <h3>Flyers & Affiches</h3>
+                    <p>À partir de 10 000 F CFA</p>
+                </div>
+                <div class="card">
+                    <h3>Cartes & Invitations</h3>
+                    <p>À partir de 7 000 F CFA</p>
+                </div>
+                <div class="card">
+                    <h3>Certificats & Rapports</h3>
+                    <p>À partir de 8 000 F CFA</p>
+                </div>
+                <div class="card">
+                    <h3>Frappe & Mise en page</h3>
+                    <p>À partir de 2 000 F CFA par page</p>
+                </div>
+                <div class="card">
+                    <h3>Création Graphique</h3>
+                    <p>À partir de 15 000 F CFA</p>
+                </div>
+                <div class="card">
+                    <h3>Impression</h3>
+                    <p>À partir de 500 F CFA par page</p>
+                </div>
+                <div class="card">
+                    <h3>Conseil & Accompagnement</h3>
+                    <p>À partir de 10 000 F CFA par heure</p>
+                </div>
+
+            </div>
+
+        </section>
+
+            <section class="faq">
+                <h1 class="section-title">Questions Fréquemment Posées</h1>
+                <ul>
+                    <li><strong>Quels modes de paiement acceptez-vous ?</strong> Nous acceptons les paiements en espèces, par virement bancaire et via des plateformes de paiement mobile.</li>
+                    <li><strong>Proposez-vous des réductions pour les commandes en gros ?</strong> Oui, nous offrons des réductions pour les commandes importantes. Contactez-nous pour plus de détails.</li>
+                    <li><strong>Comment puis-je demander un devis ?</strong> Vous pouvez nous contacter via notre formulaire de contact ou par téléphone pour obtenir un devis personnalisé.</li>
+                    <li><strong>Quels sont vos délais de livraison ?</strong> Nos délais varient en fonction du service demandé. En général, nous nous efforçons de livrer dans les 48 heures suivant la confirmation de la commande.</li>
+                    <li><strong>Offrez-vous des services de livraison ?</strong> Oui, nous proposons des services de livraison pour tous nos produits. Les frais de livraison seront calculés en fonction de votre emplacement.</li>
+                    <li><strong>Comment puis-je suivre ma commande ?</strong> Une fois votre commande confirmée, nous vous fournirons un numéro de suivi pour que vous puissiez suivre l'état de votre livraison.</li>
+                    <li><strong>Que faire si je ne suis pas satisfait de ma commande ?</strong> Si vous n'êtes pas satisfait de votre commande, veuillez nous contacter dans les 7 jours suivant la réception pour discuter des options de remboursement ou de remplacement.</li>
+                </ul>
+            </section>
+
+        <section class="cta">
+            <h2>Contactez-nous pour un devis personnalisé</h2>
+            <p>Nous sommes là pour répondre à vos besoins spécifiques. N'hésitez pas à nous contacter pour discuter de votre projet et obtenir un devis adapté.</p>
+            <a href="{{ url_for('contact') }}" class="btn">Demander un devis</a>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>&copy; {{ current_year }} Bureau Express Mobile - Tous droits réservés</p>
+    </footer>
+</body>
+</html>
